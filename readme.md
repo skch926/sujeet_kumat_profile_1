@@ -67,7 +67,7 @@ sujeet_kumat_profile_1/
 ├── css/                # Bootstrap + template styles, icon fonts CSS
 ├── js/                 # jQuery, plugins and main.js (animations, counters, navbar)
 ├── fonts/              # Icon fonts (Icomoon, Ionicons, Open Iconic, Flaticon)
-├── images/             # Profile photos and project thumbnails
+├── images/             # Profile photos, project thumbnails and favicon
 ├── resume/             # Sujeet_Kumar_Resume.pdf (Download CV)
 └── readme.md
 ```
