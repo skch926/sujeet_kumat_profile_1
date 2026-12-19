@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="css/animate.css">
   <link rel="stylesheet" href="css/owl.carousel.min.css">
   <link rel="stylesheet" href="css/owl.theme.default.min.css">
-  <link rel="stylesheet" href="css/magnific-popup.css">
   <link rel="stylesheet" href="css/aos.css">
   <link rel="stylesheet" href="css/ionicons.min.css">
   <link rel="stylesheet" href="css/flaticon.css">
@@ -18,31 +17,32 @@
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-    .about-mf .box-shadow-full { padding-top: 4rem; padding-bottom: 4rem; }
     .about-mf .about-img { margin-bottom: 2rem; }
     .about-mf .about-img img { margin-left: 10px; }
+    .about-mf .title-s { font-weight: 600; color: #fff; }
+    .b-shadow-a { box-shadow: 0 13px 8px -10px rgba(0, 0, 0, .1); }
 
-    .skill-mf .progress { margin: .5rem 0 1.2rem 0; border-radius: 0; height: .7rem; }
+    .skill-mf .progress { clear: both; margin: .5rem 0 1.2rem 0; border-radius: 0; height: .7rem; }
     .skill-mf .progress .progress-bar { height: .7rem; background-color: #ffbd39; }
 
     #typing-animation {
-      position: relative;
+      display: inline-block;
+      min-height: 1.2em;
       font-size: 30px;
       font-weight: bold;
       color: #fff;
-      overflow: hidden;
       white-space: nowrap;
-      animation: typing 3s steps(20, end) infinite;
     }
-    #typing-animation:before {
-      content: "";
-      top: 0; left: 0;
-      width: 0; height: 100%;
-      background-color: #ccc;
-      animation: typing-cursor 0.5s ease-in-out infinite;
+    #typing-animation::after {
+      content: "|";
+      margin-left: 2px;
+      color: #ffbd39;
+      animation: typing-cursor 0.8s step-end infinite;
     }
-    @keyframes typing { from { width: 0; } to { width: 100%; } }
-    @keyframes typing-cursor { from { width: 5px; } to { width: 0; } }
+    @keyframes typing-cursor { 50% { opacity: 0; } }
+
+    .projects-count { font-size: 22px; color: #fff; margin-top: 1rem; }
+    .projects-count .number { font-weight: 600; color: #ffbd39; }
 
     .zoom-effect { overflow: hidden; transition: transform 0.3s ease-out; }
     .zoom-effect:hover { transform: scale(1.1); }
@@ -85,25 +85,33 @@
 
                 <span id="typing-animation"></span>
                 <script>
-                  const typingAnimationElement = document.getElementById('typing-animation');
-                  const typingTexts = ['Data Analyst   ', 'AI Enthusiast  ', 'Python Dev     '];
+                  (function () {
+                    const el = document.getElementById('typing-animation');
+                    const words = ['AI/ML Engineer', 'GenAI Developer', 'Python Developer'];
+                    let wordIndex = 0, charIndex = 0, deleting = false;
 
-                  function playTypingAnimation(text) {
-                    for (let i = 0; i < text.length; i++) {
-                      setTimeout(() => {
-                        typingAnimationElement.textContent += text[i];
-                      }, i * 200);
+                    function tick() {
+                      const word = words[wordIndex];
+                      charIndex += deleting ? -1 : 1;
+                      el.textContent = word.slice(0, charIndex);
+
+                      let delay = deleting ? 80 : 150;
+                      if (!deleting && charIndex === word.length) {
+                        deleting = true;
+                        delay = 1500;            // pause on the full word
+                      } else if (deleting && charIndex === 0) {
+                        deleting = false;
+                        wordIndex = (wordIndex + 1) % words.length;
+                        delay = 400;             // pause before the next word
+                      }
+                      setTimeout(tick, delay);
                     }
-                    setTimeout(() => {
-                      typingAnimationElement.textContent = '';
-                      playTypingAnimation(typingTexts[(typingTexts.indexOf(text) + 1) % typingTexts.length]);
-                    }, text.length * 200);
-                  }
-                  playTypingAnimation(typingTexts[0]);
+                    tick();
+                  })();
                 </script>
 
                 <br><br>
-                <h2>A Data Analyst & AI Enthusiast</h2>
+                <h2>Aspiring AI/ML Engineer — Generative AI &amp; Agentic AI</h2>
                 <p>
                   <a href="https://www.linkedin.com/in/sujeet-kumar-9a4a92238/" class="btn btn-primary py-3 px-4">LinkedIn</a>
                   <a href="https://github.com/skch926" class="btn btn-white btn-outline-white py-3 px-4">My Works</a>
@@ -118,22 +126,21 @@
 
   <section class="ftco-about img ftco-section ftco-no-pb" id="about-section">
     <div class="container">
-      <div class="row">
         <div class="row d-flex align-items-stretch">
           <div class="col-md-6 col-lg-5 d-flex">
-            <div class="img-about img d-flex align-items-stretch">
+            <div class="img-about img d-flex align-items-stretch about-mf">
               <div class="overlay">
                 <div class="row">
                   <div class="col-sm-6 col-md-5">
                     <div class="about-img">
-                      <img src="images/about-me.png" class="img-fluid rounded b-shadow-a" alt="">
+                      <img src="images/about-me.png" class="img-fluid rounded b-shadow-a" alt="Sujeet Kumar">
                     </div>
                   </div>
                   <div class="col-sm-6 col-md-7">
                     <div class="about-info">
                       <p><span class="title-s">Name: </span> <span>Sujeet Kumar</span></p>
-                      <p><span class="title-s">Job Role: </span> <span>Data Analyst</span></p>
-                      <p><span class="title-s">Address: </span> <span>Hyderabad, India</span></p>
+                      <p><span class="title-s">Job Role: </span> <span>AI/ML Engineer</span></p>
+                      <p><span class="title-s">Address: </span> <span>Bengaluru, India</span></p>
                     </div>
                   </div>
                 </div>
@@ -141,27 +148,27 @@
                 <div class="skill-mf">
                   <p class="title-s">Skills</p>
 
-                  <span>SQL</span> <span class="pull-right">88%</span>
+                  <span>SQL</span> <span class="float-right">88%</span>
                   <div class="progress">
                     <div class="progress-bar" role="progressbar" style="width: 88%;" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"></div>
                   </div>
 
-                  <span>Python</span> <span class="pull-right">85%</span>
+                  <span>Python</span> <span class="float-right">85%</span>
                   <div class="progress">
                     <div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
                   </div>
 
-                  <span>Power BI / Data Visualization</span> <span class="pull-right">84%</span>
+                  <span>Power BI / Data Visualization</span> <span class="float-right">84%</span>
                   <div class="progress">
                     <div class="progress-bar" role="progressbar" style="width: 84%" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100"></div>
                   </div>
 
-                  <span>Machine Learning & Deep Learning</span> <span class="pull-right">82%</span>
+                  <span>Machine Learning & Deep Learning</span> <span class="float-right">82%</span>
                   <div class="progress">
                     <div class="progress-bar" role="progressbar" style="width: 82%" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"></div>
                   </div>
 
-                  <span>Agentic AI / LLMs</span> <span class="pull-right">80%</span>
+                  <span>Generative AI / RAG / Agentic AI</span> <span class="float-right">80%</span>
                   <div class="progress">
                     <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
                   </div>
@@ -175,34 +182,29 @@
               <div class="col-md-12 heading-section ftco-animate">
                 <h1 class="big">About</h1>
                 <h2 class="mb-4">About Me</h2>
-                <p>A B.Tech graduate in Electronics and Communication Engineering from NIT Nagaland (CGPA: 8.04/10) with strong hands-on expertise in data analysis, machine learning, and AI systems.
-                  Proficient in Python, SQL, Power BI, Databricks, and cloud platforms (AWS S3).
-                  Experienced in building end-to-end data pipelines, interactive dashboards, and intelligent AI-powered applications using LangChain, LangGraph, and vector databases.
-                  Certified in Full Stack Data Science & AI from Naresh i Technologies, Hyderabad.</p>
+                <p>A B.Tech graduate in Electronics &amp; Communication Engineering from NIT Nagaland (CGPA: 8.04/10) with hands-on project experience in Machine Learning, Generative AI, RAG pipelines, and Agentic AI systems.
+                  Proficient in Python, LangChain, LangGraph, LLMs, ChromaDB, Scikit-learn, and TensorFlow.
+                  Experienced in building end-to-end AI solutions involving semantic search, vector databases, document retrieval, model evaluation, and data processing.
+                  Strong foundation in machine learning and NLP, seeking an opportunity as an AI/ML Engineer.
+                  Certified in Full Stack Data Science &amp; AI from Naresh i Technologies, Hyderabad.</p>
                 <ul class="about-info mt-4 px-md-0 px-2">
-                  <li class="d-flex"><span>Profile:</span> <span>Data Analysis &amp; Artificial Intelligence</span></li>
+                  <li class="d-flex"><span>Profile:</span> <span>Machine Learning, Generative AI &amp; Agentic AI</span></li>
                   <li class="d-flex"><span>Domain:</span> <span>Healthcare, Finance, Retail &amp; AI Systems</span></li>
                   <li class="d-flex"><span>Education:</span> <span>B.Tech — Electronics &amp; Communication Engineering</span></li>
                   <li class="d-flex"><span>Language:</span> <span>English, Hindi</span></li>
-                  <li class="d-flex"><span>BI Tools:</span> <span>Microsoft Power BI, Matplotlib, Seaborn</span></li>
-                  <li class="d-flex"><span>Other Skills:</span> <span>Databricks, PySpark, AWS S3, Delta Lake, LangChain, LangGraph, ChromaDB, Git</span></li>
+                  <li class="d-flex"><span>Programming:</span> <span>Python (OOP, Data Structures), SQL (MySQL)</span></li>
+                  <li class="d-flex"><span>ML / DL:</span> <span>Scikit-learn, TensorFlow, Keras, ANN, Random Forest, Feature Engineering</span></li>
+                  <li class="d-flex"><span>Generative AI:</span> <span>LLMs, RAG, Agentic AI, NLP, Semantic Search, Embeddings</span></li>
+                  <li class="d-flex"><span>AI Frameworks:</span> <span>LangChain, LangGraph, Sentence Transformers, CrossEncoder, Ollama, ChromaDB</span></li>
+                  <li class="d-flex"><span>Evaluation:</span> <span>Precision, Recall, F1-Score, Gini, KS Statistic, SHAP, PSI, NDCG, MRR</span></li>
+                  <li class="d-flex"><span>Tools:</span> <span>MLflow, Git, GitHub, Jupyter Notebook, VS Code, Streamlit, Gradio, Power BI</span></li>
+                  <li class="d-flex"><span>Data:</span> <span>Pandas, NumPy, EDA, Databricks, PySpark, AWS S3, Delta Lake</span></li>
                   <li class="d-flex"><span>Interest:</span> <span>Reading Books, Listening to Music, Volleyball — represented NIT Nagaland at All India Inter-NIT Volleyball Tournament, NIT Warangal</span></li>
                 </ul>
               </div>
             </div>
-
-            <div class="counter-wrap ftco-animate d-flex mt-md-3">
-              <div class="text">
-                <p class="mb-4">
-                  <span class="number" data-number="10">0</span> <span>+</span>
-                  <span>&nbsp; Projects completed</span>
-                </p>
-                <p><a href="https://www.linkedin.com/in/sujeet-kumar-9a4a92238/" class="btn btn-primary py-3 px-3">LinkedIn</a></p>
-              </div>
-            </div>
           </div>
         </div>
-      </div>
     </div>
   </section>
 
@@ -212,7 +214,8 @@
         <div class="col-md-10 heading-section text-center ftco-animate">
           <h1 class="big big-2">Resume</h1>
           <h2 class="mb-4">Resume</h2>
-          <p>Data Analyst & AI Enthusiast with expertise in Python, SQL, Power BI, Databricks, and Agentic AI. Passionate about transforming complex datasets into actionable business insights.</p>
+          <p>Aspiring AI/ML Engineer with hands-on experience in Machine Learning, Generative AI, RAG pipelines, and Agentic AI systems — building end-to-end AI solutions with Python, LangChain, LangGraph, and vector databases.</p>
+          <p class="mt-4"><a href="resume/Sujeet_Kumar_Resume.pdf" target="_blank" class="btn btn-primary py-3 px-5">Download CV</a></p>
         </div>
       </div>
 
@@ -226,15 +229,16 @@
         <div class="col-md-6">
           <div class="resume-wrap ftco-animate">
             <span class="date">2024–2025</span>
-            <h2>Academic Project (Data Analysis & AI)</h2>
+            <h2>Academic Projects (Machine Learning &amp; AI)</h2>
             <span class="position">NIT Nagaland</span>
-            <p class="mt-4">End-to-end data analysis and AI projects across healthcare, finance, retail, and scientific domains.
+            <div class="mt-4">End-to-end machine learning and AI projects across finance, healthcare, retail, and scientific domains.
               <ul>
-                <li>Built an Agentic AI conference recommendation system (SemantiVenue) using LangGraph, LangChain, ChromaDB, and Ollama — deployed as a Streamlit web app.</li>
+                <li>Built SemantiVenue AI, a full-stack Agentic AI conference recommendation system: a multi-stage LangGraph RAG pipeline (BGE + ChromaDB, CrossEncoder reranking, Llama 3.2 via Ollama) behind FastAPI, with a React + Express + MongoDB web app — evaluated with Hit@k and MRR.</li>
+                <li>Developed an end-to-end credit risk assessment pipeline with WOE encoding, Gini / KS evaluation, MLflow experiment tracking, and PSI monitoring.</li>
                 <li>Analyzed 50,000+ healthcare patient records using Python and EDA techniques to identify high-risk segments and cost drivers.</li>
                 <li>Developed an ANN model using TensorFlow/Keras to predict dye adsorption capacity; deployed interactive Gradio application for real-time predictions.</li>
               </ul>
-            </p>
+            </div>
           </div>
         </div>
 
@@ -243,13 +247,13 @@
             <span class="date">Sep 2025–Feb 2026</span>
             <h2>Full Stack Data Science & AI</h2>
             <span class="position">Naresh i Technologies, Hyderabad</span>
-            <p class="mt-4">Intensive industry training covering the complete data science and AI stack.
+            <div class="mt-4">Intensive industry training covering the complete data science and AI stack.
               <ul>
                 <li>Covered Python for Data Analysis, SQL, Machine Learning, Deep Learning, Power BI, Generative AI, and Agentic AI workflows.</li>
                 <li>Hands-on training with real-world datasets, model building, and end-to-end deployment using modern frameworks.</li>
                 <li><a href="https://drive.google.com/file/d/1vED7bH1sFVXigNzgHFYhb9Ts7mw4uRlm/view?usp=sharing" target="_blank">View Certificate</a></li>
               </ul>
-            </p>
+            </div>
           </div>
         </div>
       </div>
@@ -277,20 +281,60 @@
             <span class="date">2012–2020</span>
             <h2>Secondary & Higher Secondary Education</h2>
             <span class="position">Katahari Public School, Bettiah, Bihar</span>
-            <p class="mt-4">
+            <div class="mt-4">
               Joined in Class 5th (2012). Completed schooling with consistent academic excellence.
               <ul>
                 <li>10th (CBSE): <strong>89%</strong> — Passed out 2018</li>
                 <li>12th (CBSE): <strong>88%</strong> — Passed out 2020</li>
               </ul>
-            </p>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="row justify-content-center mt-5">
-        <div class="col-md-6 text-center ftco-animate">
-          <p><a href="https://drive.google.com/file/d/1PXSnDQwZ7Ni5d0n29lkrMmkDeezlVnqx/view?usp=sharing" target="_blank" class="btn btn-primary py-4 px-5">Download CV</a></p>
+      <br><br>
+
+      <div class="row">
+        <h1 class="big-4">Skills &amp; Certification</h1>
+        <div class="underline"></div>
+      </div>
+      <br>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="resume-wrap ftco-animate">
+            <span class="date">Technical</span>
+            <h2>Core Competencies</h2>
+            <span class="position">Machine Learning · Generative AI · Data</span>
+            <div class="mt-4">
+              <ul>
+                <li><strong>Machine Learning:</strong> supervised learning, classification, regression, feature engineering, data preprocessing, Random Forest.</li>
+                <li><strong>Deep Learning:</strong> Artificial Neural Networks (ANN) with TensorFlow and Keras.</li>
+                <li><strong>Generative AI:</strong> LLMs, RAG pipelines, Agentic AI, NLP, semantic search, embeddings, reranking.</li>
+                <li><strong>Model Evaluation:</strong> Precision, Recall, F1-Score, Gini, KS Statistic, SHAP, PSI, NDCG, MRR.</li>
+                <li><strong>Tools:</strong> MLflow, Git, GitHub, Jupyter Notebook, VS Code, Streamlit, Gradio.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="resume-wrap ftco-animate">
+            <span class="date">Certification</span>
+            <h2>Full Stack Data Science &amp; AI</h2>
+            <span class="position">Naresh i Technologies, Hyderabad</span>
+            <div class="mt-4">
+              <ul>
+                <li><a href="https://drive.google.com/file/d/1vED7bH1sFVXigNzgHFYhb9Ts7mw4uRlm/view?usp=sharing" target="_blank">View Certificate</a></li>
+              </ul>
+              <strong>Soft Skills</strong>
+              <ul>
+                <li>Problem Solving · Analytical Thinking · Logical Reasoning</li>
+                <li>Communication · Team Collaboration</li>
+                <li>Adaptability · Quick Learning · Attention to Detail</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -302,7 +346,8 @@
         <div class="col-md-7 heading-section text-center ftco-animate">
           <h1 class="big big-2">Projects</h1>
           <h2 class="mb-4">Projects</h2>
-          <p>Below are key Data Analytics and AI projects covering Python, SQL, Power BI, Machine Learning, and Agentic AI.</p>
+          <p>Below are key AI and data projects covering Machine Learning, Generative AI, RAG, Agentic AI, Python, SQL, and Power BI.</p>
+          <p class="projects-count"><span class="number" data-number="10">0</span>+ <span>Projects completed</span></p>
         </div>
       </div>
 
@@ -342,10 +387,10 @@
       <div class="row d-flex justify-content-center">
         <div class="col-md-4 d-flex ftco-animate">
           <div class="blog-entry justify-content-end">
-            <a href="https://github.com/skch926/semantiVenue_search_using-_Agentic_AI" class="block-20 zoom-effect" style="background-image: url('images/proj_4.jpg');"></a>
+            <a href="https://github.com/skch926/Semativenue_Agentic_with_full_stack" class="block-20 zoom-effect" style="background-image: url('images/proj_4.jpg');"></a>
             <div class="text mt-3 float-right d-block">
-              <h3 class="heading"><a href="https://github.com/skch926/semantiVenue_search_using-_Agentic_AI">SemantiVenue AI — Conference Recommendation (Agentic AI)</a></h3>
-              <p>Built an AI-powered conference recommendation system using LangGraph, LangChain, ChromaDB, Sentence Transformers, and Ollama (Llama 3.2) with a Streamlit interface.</p>
+              <h3 class="heading"><a href="https://github.com/skch926/Semativenue_Agentic_with_full_stack">SemantiVenue AI — Conference Recommendation (Agentic AI, Full Stack)</a></h3>
+              <p>Full-stack app that recommends the top 5 academic conferences for a research paper (PDF or arXiv ID), with LLM-written explanations. LangGraph RAG pipeline (BGE embeddings + ChromaDB, CrossEncoder reranking, Llama 3.2 via Ollama) served by FastAPI, with a React + Express + MongoDB web app and JWT auth. Hit@5 of 60% on a 43-paper benchmark.</p>
             </div>
           </div>
         </div>
@@ -354,8 +399,8 @@
           <div class="blog-entry justify-content-end">
             <a href="https://github.com/skch926/ML_model_bank_credit_system" class="block-20 zoom-effect" style="background-image: url('images/proj_5.jpg');"></a>
             <div class="text mt-3 float-right d-block">
-              <h3 class="heading"><a href="https://github.com/skch926/ML_model_bank_credit_system">Credit Risk Analysis using Machine Learning</a></h3>
-              <p>Developed a binary classification model to predict loan creditworthiness; evaluated using Gini coefficient and KS statistic to support data-driven financial decisions.</p>
+              <h3 class="heading"><a href="https://github.com/skch926/ML_model_bank_credit_system">Credit Risk Management System using Machine Learning</a></h3>
+              <p>End-to-end credit risk pipeline to predict customer creditworthiness, with feature engineering and WOE encoding, Gini / KS evaluation, SHAP explainability, MLflow experiment tracking, and PSI stability monitoring.</p>
             </div>
           </div>
         </div>
@@ -450,7 +495,7 @@
               <span class="icon-map-signs"></span>
             </div>
             <h3 class="mb-4">Address</h3>
-            <p>Hyderabad, India</p>
+            <p>Bengaluru, India</p>
           </div>
         </div>
 
@@ -470,7 +515,7 @@
               <span class="icon-globe"></span>
             </div>
             <h3 class="mb-4">Download Resume</h3>
-            <p><a href="https://drive.google.com/file/d/1PXSnDQwZ7Ni5d0n29lkrMmkDeezlVnqx/view?usp=sharing" target="_blank">Download CV</a></p>
+            <p><a href="resume/Sujeet_Kumar_Resume.pdf" target="_blank">Download CV</a></p>
           </div>
         </div>
 
@@ -485,7 +530,7 @@
           <ul class="ftco-footer-social list-unstyled d-flex justify-content-center align-items-center mb-0">
             <li class="ftco-animate normal-txt">Find me on &nbsp;</li>
             <li class="ftco-animate"><a href="https://www.linkedin.com/in/sujeet-kumar-9a4a92238/"><span class="icon-linkedin"></span></a></li>
-            <li class="ftco-animate"><a href="https://x.com/SujeetK86333257"><span class="icon-twitter"></span></a></li>
+            <li class="ftco-animate"><a href="https://x.com/S_01_k"><span class="icon-twitter"></span></a></li>
             <li class="ftco-animate"><a href="https://github.com/skch926"><span class="icon-github"></span></a></li>
           </ul>
           <br>
@@ -501,7 +546,7 @@
     </svg>
   </div>
 
-  <script src="js/jquery.min.js"></script>
+  <script src="js/jquery-3.2.1.min.js"></script>
   <script src="js/jquery-migrate-3.0.1.min.js"></script>
   <script src="js/popper.min.js"></script>
   <script src="js/bootstrap.min.js"></script>
@@ -509,7 +554,6 @@
   <script src="js/jquery.waypoints.min.js"></script>
   <script src="js/jquery.stellar.min.js"></script>
   <script src="js/owl.carousel.min.js"></script>
-  <script src="js/jquery.magnific-popup.min.js"></script>
   <script src="js/aos.js"></script>
   <script src="js/jquery.animateNumber.min.js"></script>
   <script src="js/scrollax.min.js"></script>
